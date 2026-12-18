@@ -1,0 +1,42 @@
+name: tg-signer
+
+services:
+  tg-signer:
+    container_name: tg-signer
+    image: tg-signer-allinone:latest
+    build:
+      context: ..
+      dockerfile: docker/Container.Dockerfile
+    init: true
+    environment:
+      TG_SIGNER_GUI_AUTHCODE: ${TG_SIGNER_GUI_AUTHCODE:?Set TG_SIGNER_GUI_AUTHCODE before starting}
+      TG_ACCOUNT: ${TG_ACCOUNT:-my_account}
+      TG_SIGNER_MIHOMO_API: http://127.0.0.1:9090
+      TG_SIGNER_SOCKS_HOST: 127.0.0.1
+    extra_hosts:
+      - "mihomo:127.0.0.1"
+    ports:
+      - "${TG_SIGNER_BIND_HOST:-127.0.0.1}:${TG_SIGNER_WEB_PORT:-8080}:8080"
+    volumes:
+      - signer-data:/data
+      - signer-logs:/app/logs
+      - mihomo-data:/root/.config/mihomo
+    healthcheck:
+      test: ["CMD", "python", "/app/docker/run_container.py", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 120s
+    restart: unless-stopped
+
+volumes:
+  signer-data:
+    name: ${TG_SIGNER_DATA_VOLUME:-docker_signer-data}
+    external: true
+  mihomo-data:
+    name: ${TG_SIGNER_MIHOMO_VOLUME:-docker_mihomo-data}
+    external: true
+  signer-logs:
+    name: ${TG_SIGNER_LOGS_VOLUME:-docker_signer-logs}
+    external: true

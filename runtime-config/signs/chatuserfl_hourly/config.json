@@ -1,0 +1,17 @@
+{
+  "chats": [
+    {
+      "chat_id": "@chatuserfl_bot",
+      "name": "chatuserfl hourly check-in",
+      "message_thread_id": null,
+      "delete_after": null,
+      "actions": [
+        {"action": 3, "text": "立即签到"}
+      ],
+      "action_interval": 3
+    }
+  ],
+  "sign_at": "0 * * * *",
+  "random_seconds": 0,
+  "sign_interval": 1
+}
